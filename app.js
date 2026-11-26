@@ -34,6 +34,7 @@
   const leftS = ms => { const m = Math.max(0, Math.round(ms / 60000)); const h = Math.floor(m / 60); return h >= 24 ? `${Math.floor(h / 24)} n` : h ? `${h} ó ${m % 60} p` : `${m} p`; };
   const pct = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(2).replace('.', ',') + '%';
   const pct1 = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(Math.abs(v) < .1 ? 2 : 1).replace('.', ',') + '%';
+  const nb = s => esc(s).replace(/(\d%?)-(?=[a-záéíóöőúüű])/gi, '$1\u2011'); // a „0,4%-kal” ne törjön el a sor végén
   const fv = s => String(s || '').replace(/(\d)\.(\d)/g, '$1,$2');
   const mondayOf = ts => { const d = new Date(ts); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.getTime(); };
   const startOf = ts => { const d = new Date(ts); d.setHours(0, 0, 0, 0); return d.getTime(); };
@@ -238,6 +239,46 @@
     clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 4500);
   }
 
+  /* ---------- napszakos égbolt (a gépes program Piaci hírek briefingjéből) ---------- */
+  function daySky(r) {
+    // gomolyfelhő: véletlen alakú csomók egy közös talpon, zajjal torzítva → minden felhő egyedi
+    const cumulus = (k, w, top, x, d, far) => {
+      const seed = (r(1, 999) | 0), H = 150; let blobs = '';
+      blobs += `<ellipse cx="160" cy="112" rx="132" ry="24"/>`;
+      const n = 5 + (r(0, 3) | 0);
+      for (let i = 0; i < n; i++) { const cx = 52 + i * (216 / (n - 1)) + r(-10, 10), mid = 1 - Math.abs(cx - 160) / 150, rr = 20 + mid * r(22, 40); blobs += `<circle cx="${cx.toFixed(0)}" cy="${(112 - rr * r(.55, .8)).toFixed(0)}" r="${rr.toFixed(0)}"/>`; }
+      // a szűrő (zaj + elmosás + árnyék) egyszer rasterizálódik képpé, utána csak a kész kép mozog → nincs újraszámolás, nincs vibrálás
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -20 360 ${H + 40}" width="${(w * 360 / 320) | 0}" height="${(w * (H + 40) / 320) | 0}"><defs>
+        <filter id="f" x="-18%" y="-30%" width="136%" height="170%"><feTurbulence type="fractalNoise" baseFrequency="0.012 0.022" numOctaves="4" seed="${seed}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="${far ? 26 : 34}" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="${far ? 2.6 : 1.7}" result="b1"/><feGaussianBlur in="d" stdDeviation="${far ? 7 : 5.5}" result="b2"/><feComponentTransfer in="b2" result="b3"><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge result="b"><feMergeNode in="b3"/><feMergeNode in="b1"/></feMerge><feDropShadow in="b" dx="0" dy="6" stdDeviation="7" flood-color="#102c56" flood-opacity="${far ? 0 : .2}"/></filter>
+        <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".48" stop-color="#f4f8fd"/><stop offset=".8" stop-color="#c9d9ec"/><stop offset="1" stop-color="#9fb6d3"/></linearGradient>
+        <radialGradient id="h" cx=".62" cy=".05" r=".7"><stop offset="0" stop-color="#fffbea" stop-opacity=".95"/><stop offset="1" stop-color="#fffbea" stop-opacity="0"/></radialGradient></defs>
+        <g filter="url(#f)"><g fill="url(#g)">${blobs}</g><g fill="url(#h)">${blobs}</g></g></svg>`;
+      return `<i class="cuv${far ? ' far' : ''}" style="top:${top - 20 * w / 320}px;margin-left:-${(20 * w / 320) | 0}px;animation-duration:${d}s;animation-delay:-${((x + 20) / 140 * d).toFixed(1)}s"><img class="cub" alt="" decoding="sync" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}"></i>`;
+    };
+    // fátyolos magas felhők (cirrus): elnyújtott, elmosott csíkok
+    let h = '<i class="sunb"></i><i class="sund"></i>';
+    for (let i = 0; i < 4; i++) h += `<i class="ci" style="top:${r(6, 70) | 0}px;width:${r(260, 460) | 0}px;animation-duration:${r(560, 680) | 0}s;animation-delay:-${r(0, 600) | 0}s"></i>`;
+    const city = () => { let x = 0, d = 'M0 60'; while (x < 1600) { const w = r(9, 30), t = (r(0, 1) < .18 ? r(36, 56) : r(10, 34)) | 0; d += `V${60 - t}H${(x + w) | 0}`; if (r(0, 1) < .12) { const m = (x + w / 2) | 0; d += `V${60 - t}H${m + 1}V${60 - t - r(8, 18) | 0}H${m + 2}V${60 - t}H${(x + w) | 0}`; } x += w; d += 'V60'; } return `<svg class="city" viewBox="0 0 1600 60" preserveAspectRatio="none"><path fill="rgba(22,48,88,.5)" d="${d}V60H0Z"/></svg>`; };
+    h += cumulus(1, 170, -4, r(68, 78), 460, true) + cumulus(2, 140, 20, r(26, 34), 520, true);
+    h += city();
+    h += '<i class="jet"><i class="trail t2"></i><i class="trail"></i><svg viewBox="0 0 24 10"><path d="M2 5 L20 4.2 Q23 5 20 5.8 Z M9 5 L5 1 L7.5 1 L12.5 4.6 Z M9 5 L5 9 L7.5 9 L12.5 5.4 Z M3 5 L1.6 2.6 L2.8 2.6 L5 4.7Z" fill="#f8fbff"/></svg></i>';
+    h += cumulus(3, 230, -6, r(4, 12), 330) + cumulus(4, 190, 24, r(46, 54), 380) + cumulus(5, 250, 14, r(86, 96), 300);
+    h += '<i class="scrim"></i>'; // finom sötét fátyol a cím és a váltó mögött – a felirat felhő előtt is olvasható
+    return h;
+  }
+  function skyHtml(kind) {
+    const r = (a, b) => a + Math.random() * (b - a); let h = '';
+    const stars = n => { let x = ''; for (let i = 0; i < n; i++) x += `<i class="st" style="left:${r(1, 99)}%;top:${r(4, 62)}%;animation-delay:${r(0, 3.2).toFixed(2)}s;animation-duration:${r(2.4, 4.6).toFixed(2)}s"></i>`; return x; };
+    const clouds = (n, c, t0, t1, d0, d1, w0, w1) => { let x = ''; for (let i = 0; i < n; i++) x += `<i class="cl ${c}" style="left:${r(-20, 90)}%;top:${r(t0, t1)}px;width:${r(w0, w1)}px;animation-duration:${r(d0, d1).toFixed(0)}s;animation-delay:-${r(0, 60).toFixed(0)}s"></i>`; return x; };
+    if (kind === 'md') h = daySky(r);
+    else if (kind === 'pm') h = stars(26) + '<i class="halo"></i><i class="moon"></i>' + clouds(3, '', 30, 100, 40, 60, 220, 380) + clouds(3, 'f', 60, 120, 26, 36, 160, 260) + '<i class="ss"></i>';
+    else { h = '<i class="gr"></i><i class="sunm"></i>'; for (let i = 0; i < 22; i++) h += `<i class="pz" style="left:${r(2, 98)}%;top:${r(60, 170)}px;animation-delay:-${r(0, 9).toFixed(1)}s;animation-duration:${r(7, 12).toFixed(1)}s"></i>`;
+      h += '<svg class="hl" viewBox="0 0 1600 60" preserveAspectRatio="none"><path d="M0 40 Q200 10 420 32 T860 26 T1300 34 T1600 22 V60 H0Z" fill="rgba(60,35,15,.45)"/><path d="M0 50 Q260 28 520 46 T1100 40 T1600 44 V60 H0Z" fill="rgba(40,22,10,.55)"/></svg>'; }
+    return `<div class="sky ${kind === 'pm' ? 'E2' : kind === 'md' ? 'D3' : 'M3'}" data-k="${kind}">${h}</div>`;
+  }
+  const SKYC = {};
+  const skyOf = k => SKYC[k] || (SKYC[k] = skyHtml(k));
+
   /* ---------- Ma ---------- */
   function briefKinds(date) { return ['am', 'md', 'pm'].filter(k => D.brief[k] && D.brief[k].date === date); }
   function latestBrief() { return ['am', 'md', 'pm'].map(k => D.brief[k]).filter(Boolean).sort((a, b) => Date.parse(b.at) - Date.parse(a.at))[0] || null; }
@@ -254,11 +295,11 @@
     const kinds = briefKinds(lb.date);
     const sel = kinds.includes(BSEL) ? BSEL : lb.kind;
     const b = D.brief[sel], today = lb.date === dk(Date.now());
-    return `<a class="brc" data-go="#/briefing/${sel}"><div class="row">
+    return `<a class="brc has-sky ${sel}" data-sky="${sel}" data-go="#/briefing/${sel}"><div class="row">
       <div class="seg mini">${['am', 'md', 'pm'].map(k => `<button data-bsel="${k}" class="${k === sel ? 'on' : ''}" ${kinds.includes(k) ? '' : 'disabled'}>${BK[k].tm}</button>`).join('')}</div>
       <span class="more">Teljes briefing ›</span></div>
       <div class="lbl cy k">${BK[sel].k}${today ? '' : ' · ' + esc(wday(Date.parse(b.at)).toUpperCase())}</div>
-      <div class="t">${esc(b.theme)}</div>${today ? moodBar() : ''}</a>`;
+      <div class="t">${nb(b.theme)}</div>${today ? moodBar() : ''}</a>`;
   }
   function nextCard() {
     const nx = nextHigh(); if (!nx) return '';
@@ -290,7 +331,7 @@
       const lb = latestBrief(), nx = nextHigh();
       const wk = D.news.filter(n => Date.parse(n.published_at) >= mondayOf(now)).length;
       return head + `<div class="wk"><span class="oi">${SV(G.moon, 21, 2, 'style="color:#cdbfff"')}</span><div><b>Hétvége – a piacok zárva</b><span>A devizapiac vasárnap este, Sydney nyitásával indul.</span></div></div>
-        ${lb ? `<a class="brc" data-go="#/briefing/${lb.kind}"><div class="row"><span class="lbl cy">${BK[lb.kind].k} · ${esc(wday(Date.parse(lb.at)).toUpperCase())} ${BK[lb.kind].tm}</span><span class="more">Teljes ›</span></div><div class="t">${esc(lb.theme)}</div></a>` : ''}
+        ${lb ? `<a class="brc has-sky ${lb.kind}" data-sky="${lb.kind}" data-go="#/briefing/${lb.kind}"><div class="row"><span class="lbl cy">${BK[lb.kind].k} · ${esc(wday(Date.parse(lb.at)).toUpperCase())} ${BK[lb.kind].tm}</span><span class="more">Teljes ›</span></div><div class="t">${nb(lb.theme)}</div></a>` : ''}
         ${nx ? `<div class="h2">${cap(wday(nx.t))} első fontos eseménye</div><div class="card nx" style="margin-top:0" data-go="#/naptar"><div style="flex:none"><div class="lbl">${esc(wday(nx.t).toUpperCase())}</div><div class="cd" style="font-size:22px">${hm(nx.t)}</div></div><div style="min-width:0;flex:1"><div style="font-size:14px;font-weight:700;line-height:1.35">${evName(nx)}</div><div style="font-size:12px;color:#f6c95a;margin-top:3px">★★★ · <span data-cd="${nx.t}">${left(nx.t - now)}</span> múlva</div></div></div>` : ''}
         <a class="navrow" data-go="#/hirek/het"><span class="oi">${SV(G.news, 18)}</span><div><b>A hét fontos hírei</b><span>${wk} breaking és magas hatású hír</span></div><i>›</i></a>`;
     }
@@ -310,7 +351,7 @@
     const ts = Date.parse(n.published_at);
     const chips = (n.instruments || []).slice(0, 4).map(x => { const r = n.reaction && n.reaction[x.id]; return r != null ? `<span>${esc(sym(x.id))} <b class="${r < 0 ? 'd' : 'u'}">${r < 0 ? '▼' : '▲'} ${pct1(r)}</b></span>` : `<span>${esc(sym(x.id))} <b class="m">${x.dir === 'd' ? '▼' : '▲'}</b></span>`; }).join('');
     return `<a class="ni ${n.breaking ? 'b' : ''}" data-go="#/hir/${n.id}"><div class="nh"><span class="bd ${n.breaking ? 'b' : 'h'}">${n.breaking ? 'BREAKING' : 'MAGAS'}</span><span class="c">${esc(n.category || '')}</span><span class="tm">${withDay ? esc(wday(ts).slice(0, 3)) + ' ' : ''}${hm(ts)}</span></div>
-      <div class="t">${esc(n.title_hu)}</div>${chips ? `<div class="chips">${chips}</div>` : ''}</a>`;
+      <div class="t">${nb(n.title_hu)}</div>${chips ? `<div class="chips">${chips}</div>` : ''}</a>`;
   }
   function viewHirek() {
     const now = Date.now(), t = dk(now), y = dk(now - 864e5), mon = mondayOf(now);
@@ -344,7 +385,7 @@
     }).join('');
     return `<div class="back"><a data-back="#/hirek">‹ Hírek</a><button class="ibtn" data-share="${n.id}" aria-label="Megosztás" style="background:none">${SV(G.share, 21, 2, 'style="color:#c9d2da"')}</button></div>
       <div class="dt"><div class="meta"><span class="bd ${n.breaking ? 'b' : 'h'}">${n.breaking ? 'BREAKING' : 'MAGAS'}</span><span>${esc(n.category || '')} · ${today ? 'ma' : esc(wday(ts))} ${hm(ts)}${n.source ? ' · ' + esc(n.source) : ''}</span></div>
-      <h1>${esc(n.title_hu)}</h1>${paras}</div>
+      <h1>${nb(n.title_hu)}</h1>${paras}</div>
       ${ex ? `<div class="sec"><span class="lbl">VÁRHATÓ HATÁS</span><small>következő napok</small></div><div class="ex">${ex}</div>` : ''}
       <div class="note">Ugyanaz a szöveg, mint a gépes program Piaci hírek oldalán. A várható hatás AI-becslés, a mért reakció valós árfolyamból számolt; eltérésnél a mért érték a mérvadó.</div>
       ${n.url ? `<a class="src" href="${esc(n.url)}" target="_blank" rel="noopener">Eredeti cikk${n.source ? ' – ' + esc(n.source) : ''} <i>↗</i></a>` : ''}`;
@@ -355,13 +396,13 @@
     const b0 = D.brief[kind] || latestBrief();
     if (!b0) return `<div class="back"><a data-back="#/ma">‹ Ma</a></div><div class="card empty"><b>Még nincs briefing</b><p>Az első reggel 07:30-kor jelenik meg.</p></div>`;
     const kinds = briefKinds(b0.date), k = b0.kind, md = k === 'md', at = Date.parse(b0.at);
-    const hl = t => esc(t).replace(/(\d+(?:[.,]\d+)?(?:\s?%(?:-[a-záéíóöőúüű]+)?|\s(?:bázispont|százalékpont)[a-záéíóöőúüű]*)?)/g, '<b>$1</b>');
+    const hl = t => nb(t).replace(/(\d+(?:[.,]\d+)?(?:\s?%(?:-[a-záéíóöőúüű]+)?|\s(?:bázispont|százalékpont)[a-záéíóöőúüű]*)?)/g, '<b>$1</b>');
     const rx = (b0.reactions || []).filter(r => r.pct != null).slice(0, 8);
     const ev = D.events.filter(e => e.impact === 'High' && !e.all_day && e.t > Date.now()).slice(0, 4);
     return `<div class="back"><a data-back="#/ma">‹ Ma</a></div>
-      <div class="bhd">${kinds.length > 1 ? `<div class="seg mini">${['am', 'md', 'pm'].map(x => `<button data-go="#/briefing/${x}" data-replace="1" class="${x === k ? 'on' : ''}" ${kinds.includes(x) ? '' : 'disabled'}>${BK[x].tm}</button>`).join('')}</div>` : ''}
+      <div class="hero ${k}" data-sky="${k}">${kinds.length > 1 ? `<div class="seg mini">${['am', 'md', 'pm'].map(x => `<button data-go="#/briefing/${x}" data-replace="1" class="${x === k ? 'on' : ''}" ${kinds.includes(x) ? '' : 'disabled'}>${BK[x].tm}</button>`).join('')}</div>` : ''}
       <h1>${BK[k].t}</h1><div class="sub">${esc(dayLong(at))} · ${hm(at)}</div></div>
-      <div class="thm"><div class="lbl cy">${md ? 'EDDIG A NAP FŐ TÉMÁJA' : 'A NAP FŐ TÉMÁJA'}</div><p>${esc(b0.theme)}</p></div>
+      <div class="thm"><div class="lbl cy">${md ? 'EDDIG A NAP FŐ TÉMÁJA' : 'A NAP FŐ TÉMÁJA'}</div><p>${nb(b0.theme)}</p></div>
       <div class="sec"><span class="lbl">MI TÖRTÉNT</span></div><ul class="pts">${(b0.points || []).map(p => `<li>${hl(p)}</li>`).join('')}</ul>
       ${rx.length ? `<div class="sec"><span class="lbl">PIACI REAKCIÓ</span><small>${BK[k].rx}</small></div><div class="rxg">${rx.map(r => `<div><b>${esc(sym(r.id))}</b><em class="${r.pct < 0 ? 'd' : 'u'}">${r.pct < 0 ? '▼' : '▲'} ${pct(r.pct)}</em></div>`).join('')}</div>` : ''}
       ${ev.length ? `<div class="sec"><span class="lbl">AMIRE FIGYELJ</span></div><div class="wl">${ev.map(e => `<div><span class="tm"><small>${dk(e.t) === dk(Date.now()) ? 'MA' : esc(wday(e.t).slice(0, 3).toUpperCase())}</small>${hm(e.t)}</span><span>${evName(e)}</span></div>`).join('')}</div>` : ''}
@@ -531,14 +572,16 @@
     const tab = ['ma', 'hirek', 'naptar'].includes(route) ? route : null;
     const sameRoute = ROUTE === key;
     ROUTE = key;
-    const gates = $$('.gate, .toast');
+    const oldSky = {}; $$('[data-sky] > .sky').forEach(x => { oldSky[x.dataset.k] = x; });
+    const gates = $$('.gate, .toast, .updbar, .sheet');
     app.innerHTML = `<main class="scr ${full ? 'full' : ''}">${html}</main>${tab ? tabbar(tab) : ''}`;
     gates.forEach(g => app.appendChild(g));
+    $$('[data-sky]').forEach(el => { const k = el.dataset.sky; if (oldSky[k]) { el.prepend(oldSky[k]); delete oldSky[k]; } else el.insertAdjacentHTML('afterbegin', skyOf(k)); });
     const sc = $('.scr');
     if (keepScroll && sameRoute) sc.scrollTop = scrollMem[key] || 0;
     else if (!full && scrollMem[key] && sameRoute) sc.scrollTop = scrollMem[key];
     bind(sc);
-    badge();
+    badge(); updBar();
   }
   const rerender = () => { if (C.profile && !$('.gate:not(.toast)')) render(true); };
 
@@ -600,9 +643,47 @@
     let p; try { p = await verify(); } catch (e) { return gate('login', ERR(e.message || e)); }
     if (!p || p.status !== 'active') { C.profile = null; return gate('blocked'); }
     C.profile = p;
-    const go = () => { render(); load(true); realtime(); if (PUSH_OK && Notification.permission === 'granted') subscribe(false).catch(() => { }); };
+    const go = () => { render(); load(true); realtime(); checkUpdate(); whatsNew(); if (PUSH_OK && Notification.permission === 'granted') subscribe(false).catch(() => { }); };
     if (PUSH_OK && Notification.permission === 'default' && !store.get('perm_asked', 0)) { render(); onbPerm(go); }
     else go();
+  }
+
+  /* ---------- frissítés ---------- */
+  const vnum = v => String(v || '0').split('.').map(n => +n || 0).reduce((a, n) => a * 1000 + n, 0);
+  let NEWV = null;
+  async function checkUpdate() {
+    try {
+      const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) return;
+      const j = await r.json();
+      if (j && vnum(j.version) > vnum(VERSION)) { const first = !NEWV; NEWV = j; updBar(); if (first && C.profile) toast(`<b style="color:#7dd3fc">Frissítés érhető el</b><br>Az SMF Hírek ${esc(j.version)} változata már letölthető.`, null); }
+    } catch (e) { }
+  }
+  function updBar() {
+    let b = $('.updbar');
+    if (!NEWV) { if (b) b.remove(); return; }
+    if (!b) { b = document.createElement('div'); b.className = 'updbar'; app.appendChild(b); }
+    b.innerHTML = `<div class="ut"><b>Új verzió: ${esc(NEWV.version)}</b><span>${esc((NEWV.notes || [])[0] || 'Frissítsd az appot a legújabb változatra.')}</span></div><button>Frissítés</button>`;
+    b.querySelector('button').onclick = doUpdate;
+    b.classList.toggle('nonav', !$('.tabs-b'));
+  }
+  async function doUpdate(e) {
+    if (e && e.target) e.target.textContent = 'Frissítés…';
+    store.set('upd_from', VERSION);
+    try { const reg = await navigator.serviceWorker.getRegistration(); if (reg) await reg.update(); } catch (x) { }
+    setTimeout(() => location.reload(), 900);
+  }
+  async function whatsNew() {
+    const from = store.get('upd_from', null), last = store.get('seen_ver', null);
+    store.set('seen_ver', VERSION);
+    if (!last || last === VERSION) { store.set('upd_from', null); return; }
+    let j = null; try { j = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json(); } catch (e) { }
+    store.set('upd_from', null);
+    if (!j || j.version !== VERSION || !(j.notes || []).length) return;
+    const g = document.createElement('div'); g.className = 'sheet';
+    g.innerHTML = `<div class="sh"><div class="lbl cy">FRISSÍTVE${from ? ' · ' + esc(from) + ' → ' : ' · '}${esc(VERSION)}</div><h2>Újdonságok</h2><ul>${j.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul><button class="btn">Rendben</button></div>`;
+    g.querySelector('button').onclick = () => g.remove(); g.onclick = e => { if (e.target === g) g.remove(); };
+    app.appendChild(g);
   }
 
   async function boot() {
@@ -615,13 +696,14 @@
       });
     }
     window.addEventListener('hashchange', () => { sessionStorage.setItem('smf_nav', '1'); render(); });
-    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && C.profile && Date.now() - D.at > 60e3) load(true); });
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && C.profile) { if (Date.now() - D.at > 60e3) load(true); checkUpdate(); } });
     window.addEventListener('online', () => { if (C.offlineStart) location.reload(); else if (C.profile) load(true); });
     setInterval(() => { // visszaszámlálók
       $$('[data-cd]').forEach(x => { x.textContent = left(+x.dataset.cd - Date.now()); });
       $$('[data-cds]').forEach(x => { x.textContent = leftS(+x.dataset.cds - Date.now()); });
     }, 20e3);
     setInterval(() => { if (document.visibilityState === 'visible' && C.profile) load(true); }, 3 * 60e3);
+    setInterval(() => { if (document.visibilityState === 'visible') checkUpdate(); }, 30 * 60e3);
     if (!window.supabase || !CFG.url) { app.innerHTML = '<div class="card empty"><b>Hiányzik a beállítás</b></div>'; return; }
     C.client = window.supabase.createClient(CFG.url, CFG.key, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: 'smf_hirek_auth' } });
     let recovery = false;

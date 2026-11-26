@@ -1,6 +1,6 @@
 /* SMF Hírek – service worker: offline indulás, értesítések fogadása és megnyitása */
-const VERSION = 'smf-hirek-1.0.1';
-const SHELL = ['./', 'index.html', 'app.css?v=1.0.0', 'app.js?v=1.0.0', 'config.js?v=1.0.0', 'supabase.js', 'manifest.webmanifest', 'intro.m4a',
+const VERSION = 'smf-hirek-1.0.3';
+const SHELL = ['./', 'index.html', 'app.css?v=1.0.3', 'app.js?v=1.0.3', 'config.js?v=1.0.3', 'supabase.js', 'manifest.webmanifest', 'intro.m4a',
   'logo.png', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
   'n-breaking.png', 'n-high.png', 'n-brief.png', 'n-event.png', 'n-holiday.png', 'badge-news.png', 'badge-cal.png'];
 
@@ -20,6 +20,7 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (u.origin !== location.origin) return; // a Supabase-kérések mindig élőben mennek
+  if (u.pathname.endsWith('/version.json')) return; // a frissítés-figyelő mindig a szervert kérdezi
   // az oldal maga: először hálózat (mindig a legfrissebb változat), offline a tárolt példány
   if (r.mode === 'navigate') {
     e.respondWith(fetch(r).then(x => { caches.open(VERSION).then(c => c.put('index.html', x.clone())); return x; }).catch(() => caches.match('index.html')));

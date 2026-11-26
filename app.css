@@ -283,3 +283,145 @@ a{color:var(--cy)}
 @keyframes sp_word{to{opacity:1;letter-spacing:.42em}}
 @keyframes sp_bar{to{transform:scaleX(1)}}
 @media (prefers-reduced-motion:reduce){#intro{animation-duration:.01s;animation-delay:.6s}}
+
+/* frissítés */
+.updbar{position:absolute;left:10px;right:10px;bottom:calc(var(--nav) + 10px);z-index:20;display:flex;align-items:center;gap:12px;padding:11px 12px 11px 14px;border-radius:16px;background:rgba(14,30,40,.97);box-shadow:0 12px 40px -12px rgba(0,0,0,.9),inset 0 0 0 1px rgba(56,189,248,.4)}
+.updbar.nonav{bottom:calc(var(--sb) + 12px)}
+.updbar .ut{flex:1;min-width:0}.updbar b{display:block;font-size:14px;color:var(--cy2)}.updbar span{display:block;font-size:12.5px;color:var(--tx2);margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.updbar button{all:unset;flex:none;padding:9px 14px;border-radius:12px;font-size:13.5px;font-weight:700;color:#04121c;background:linear-gradient(160deg,#7dd3fc,#38bdf8);cursor:pointer}
+.sheet{position:absolute;inset:0;z-index:50;display:flex;align-items:flex-end;background:rgba(0,0,0,.55)}
+.sheet .sh{width:100%;padding:20px 20px calc(var(--sb) + 20px);border-radius:24px 24px 0 0;background:#0d1218;box-shadow:inset 0 1px 0 rgba(140,170,190,.2)}
+.sheet h2{margin:6px 0 0;font-size:24px;font-weight:800;letter-spacing:-.02em}
+.sheet ul{margin:12px 0 18px;padding-left:20px;font-size:14.5px;line-height:1.55;color:var(--tx2)}.sheet li{margin-bottom:6px}
+
+/* ===================== Panel-stílus 1.0.3: a gépes program paneljei, fényes élek, napszakos égbolt ===================== */
+#app{background:radial-gradient(560px 360px at 78% -8%,rgba(18,108,128,.32),transparent 62%),radial-gradient(420px 420px at 110% 40%,rgba(14,70,92,.22),transparent 60%),radial-gradient(420px 380px at -10% 100%,rgba(30,40,70,.28),transparent 60%),#06080c}
+.card,.ni,.grp,.cl,.exi,.wl,.sw,.rxg div,.navrow,.stp{background:linear-gradient(160deg,rgba(19,25,33,.94),rgba(13,18,25,.9));box-shadow:inset 0 0 0 1px rgba(140,170,190,.11),inset 0 1px 0 rgba(255,255,255,.035),0 16px 40px -28px #000}
+.brc{position:relative;overflow:hidden;background:radial-gradient(420px 200px at 0% 0%,rgba(56,189,248,.14),transparent 65%),radial-gradient(360px 180px at 100% 0%,rgba(246,195,68,.07),transparent 65%),linear-gradient(160deg,rgba(19,25,33,.95),rgba(13,18,25,.92));box-shadow:inset 0 0 0 1px rgba(56,189,248,.16),0 16px 40px -28px #000}
+.brc:after{content:'';position:absolute;top:0;left:22px;right:22px;height:1px;background:linear-gradient(90deg,transparent,rgba(125,211,252,.65),transparent)}
+.nx{background:linear-gradient(115deg,rgba(40,33,14,.6),rgba(14,20,27,.92) 38%,rgba(10,38,50,.8));box-shadow:inset 0 0 0 1px rgba(246,195,68,.16),0 0 50px -28px rgba(246,195,68,.5),0 16px 40px -28px #000}
+.ni.b{background:linear-gradient(165deg,rgba(229,72,77,.16),rgba(19,25,33,.94) 55%);box-shadow:inset 0 0 0 1px rgba(242,107,107,.36),0 16px 40px -28px #000}
+.ni:not(.b){box-shadow:inset 0 0 0 1px rgba(246,195,68,.2),inset 0 1px 0 rgba(255,255,255,.035),0 16px 40px -28px #000}
+.tabs-b{background:linear-gradient(180deg,rgba(10,14,20,.94),rgba(7,10,14,.97));border-top:1px solid rgba(140,170,190,.1)}
+.seg{background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px rgba(140,170,190,.16)}
+.seg button.on{background:#1d2836;box-shadow:inset 0 0 0 1px rgba(140,170,190,.24)}
+
+.card,.ni,.brc,.grp,.cl,.exi,.navrow{position:relative}
+.card:before,.ni:before,.brc:before,.grp:before,.cl:before,.exi:before,.navrow:before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(170deg,rgba(255,255,255,.16),rgba(140,170,190,.06) 40%,rgba(140,170,190,.03) 70%,rgba(140,170,190,.1));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.brc{box-shadow:0 0 60px -26px rgba(56,189,248,.55),0 18px 40px -26px #000}
+.brc:before{background:linear-gradient(170deg,rgba(125,211,252,.55),rgba(56,189,248,.12) 45%,rgba(56,189,248,.05) 75%,rgba(246,195,68,.25))}
+.nx{box-shadow:0 0 56px -24px rgba(246,195,68,.55),0 18px 40px -26px #000}
+.nx:before{background:linear-gradient(110deg,rgba(246,195,68,.55),rgba(246,195,68,.1) 40%,rgba(56,189,248,.18))}
+.ni.b{box-shadow:0 0 54px -24px rgba(229,72,77,.65),0 18px 40px -26px #000}
+.ni.b:before{background:linear-gradient(170deg,rgba(255,120,120,.7),rgba(229,72,77,.18) 45%,rgba(229,72,77,.08))}
+.ni:not(.b){box-shadow:0 0 44px -28px rgba(246,195,68,.45),0 18px 40px -26px #000}
+.ni:not(.b):before{background:linear-gradient(170deg,rgba(246,201,90,.5),rgba(246,201,90,.1) 45%,rgba(246,201,90,.05))}
+.ti.next{box-shadow:inset 0 0 0 1px rgba(56,189,248,.38),0 0 34px -12px rgba(56,189,248,.55)}
+.hol{box-shadow:inset 0 0 0 1px rgba(167,139,250,.38),0 0 34px -16px rgba(139,108,240,.6)}
+.tabs-b:before{content:'';position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(125,211,252,.45),transparent)}
+.bd.b{box-shadow:0 0 14px rgba(229,72,77,.6)}
+
+.thm,.hero,.wk,.off,.stp,.sw,.wl,.rxg div{position:relative}
+.thm{background:radial-gradient(360px 160px at 0% 0%,rgba(56,189,248,.14),transparent 65%),linear-gradient(160deg,rgba(19,25,33,.95),rgba(13,18,25,.92));box-shadow:0 0 50px -28px rgba(56,189,248,.5),0 16px 40px -28px #000}
+.thm:before,.hero:before,.wl:before,.sw:before,.stp:before,.wk:before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(170deg,rgba(255,255,255,.16),rgba(140,170,190,.06) 40%,rgba(140,170,190,.03) 70%,rgba(140,170,190,.1));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.thm:before{background:linear-gradient(170deg,rgba(125,211,252,.55),rgba(56,189,248,.12) 45%,rgba(56,189,248,.05))}
+.wk{box-shadow:0 0 50px -26px rgba(139,108,240,.6),0 16px 40px -28px #000}
+.wk:before{background:linear-gradient(170deg,rgba(205,191,255,.55),rgba(139,108,240,.12) 45%,rgba(139,108,240,.05))}
+.off{box-shadow:inset 0 0 0 1px rgba(246,201,90,.32),0 0 40px -22px rgba(246,201,90,.5)}
+.ce.next{background:linear-gradient(90deg,rgba(56,189,248,.12),rgba(56,189,248,.03));box-shadow:inset 3px 0 0 var(--cy),0 0 30px -14px rgba(56,189,248,.6)}
+.cl .ce.ho{background:linear-gradient(90deg,rgba(139,108,240,.1),transparent)}
+.exi{box-shadow:0 16px 40px -28px #000}
+.av{box-shadow:0 0 24px -4px rgba(56,189,248,.55)}
+.oi{box-shadow:0 0 18px -4px currentColor}
+.fld input{background:linear-gradient(180deg,rgba(0,0,0,.32),rgba(13,18,24,.9));box-shadow:inset 0 0 0 1px rgba(140,170,190,.18),inset 0 1px 0 rgba(255,255,255,.03)}
+.gate{background:radial-gradient(520px 420px at 50% 0%,rgba(18,108,128,.34),transparent 65%),radial-gradient(420px 380px at -10% 100%,rgba(30,40,70,.3),transparent 60%),#06080c}
+.gate .logo{filter:drop-shadow(0 0 26px rgba(45,212,191,.25))}
+.gate .tabs{background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px rgba(140,170,190,.16)}
+.gate .tabs button.on{background:#1d2836;box-shadow:inset 0 0 0 1px rgba(140,170,190,.24)}
+.updbar{background:linear-gradient(160deg,rgba(16,34,46,.97),rgba(10,18,26,.97));box-shadow:0 0 40px -16px rgba(56,189,248,.6),0 12px 40px -12px rgba(0,0,0,.9),inset 0 0 0 1px rgba(56,189,248,.4)}
+.sheet .sh{background:radial-gradient(420px 200px at 0% 0%,rgba(56,189,248,.12),transparent 65%),linear-gradient(170deg,#121a23,#0b1016)}
+.toast{background:linear-gradient(160deg,rgba(22,30,40,.97),rgba(13,18,25,.97));box-shadow:0 0 40px -20px rgba(56,189,248,.5),0 12px 40px -10px rgba(0,0,0,.8),inset 0 0 0 1px rgba(140,170,190,.16)}
+
+/* napszakos égbolt – a gépes program Piaci hírek briefingjéből */
+/* Napi briefing fejléc-égbolt: este Holdfényes felhők (E2), reggel Aranyóra (M3) */
+.brc>*:not(.sky){position:relative;z-index:1}
+:is(.brc,.hero) .sky{position:absolute;left:0;right:0;top:0;height:215px;overflow:hidden;pointer-events:none;z-index:0;border-radius:18px 18px 0 0;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 42%,rgba(0,0,0,.55) 70%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 42%,rgba(0,0,0,.55) 70%,transparent 100%)}
+:is(.brc,.hero) .sky *{position:absolute}
+:is(.brc,.hero) .sky .st{width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 4px rgba(255,255,255,.9);animation:skTw 3.2s ease-in-out infinite}
+@keyframes skTw{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+:is(.brc,.hero) .sky .cl{border-radius:50%;filter:blur(14px)}
+@keyframes skDrift{from{transform:translateX(-30%)}to{transform:translateX(130%)}}
+@keyframes skDrift2{from{transform:translateX(0)}to{transform:translateX(-160%)}}
+@keyframes skFloaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+:is(.brc,.hero) .sky.M3{opacity:.82}
+:is(.brc,.hero) .sky.E2{background:radial-gradient(420px 220px at 82% 30%,rgba(200,210,255,.20),transparent 70%),linear-gradient(180deg,#0b1224 0%,#16213e 60%,#1b2540 100%)}
+:is(.brc,.hero) .sky.E2 .moon{right:30%;top:20px;width:58px;height:58px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#fffdf3,#e8e2cc 55%,#cfc8b0 100%);
+  box-shadow:0 0 22px 6px rgba(255,248,225,.35),0 0 70px 20px rgba(180,195,255,.18)}
+:is(.brc,.hero) .sky.E2 .moon::before{content:'';position:absolute;left:14px;top:18px;width:12px;height:9px;border-radius:50%;background:rgba(170,160,140,.35);box-shadow:20px 12px 0 -1px rgba(170,160,140,.3),8px 24px 0 -3px rgba(170,160,140,.28)}
+:is(.brc,.hero) .sky.E2 .halo{right:calc(30% - 31px);top:-9px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(220,228,255,.16),transparent 65%);animation:skPulse 6s ease-in-out infinite}
+@keyframes skPulse{0%,100%{opacity:.6;transform:scale(.95)}50%{opacity:1;transform:scale(1.05)}}
+:is(.brc,.hero) .sky.E2 .cl{height:30px;background:rgba(190,200,230,.13);animation:skDrift 46s linear infinite}
+:is(.brc,.hero) .sky.E2 .cl.f{height:22px;background:rgba(210,215,240,.20);filter:blur(10px);animation-duration:30s}
+:is(.brc,.hero) .sky.E2 .ss{top:20px;left:20%;width:120px;height:1.5px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95));border-radius:2px;transform:rotate(-14deg);opacity:0;animation:skShoot 7s ease-in infinite 1.5s}
+@keyframes skShoot{0%{opacity:0;transform:translate(0,0) rotate(-14deg)}3%{opacity:1}12%{opacity:0;transform:translate(260px,-64px) rotate(-14deg)}100%{opacity:0;transform:translate(260px,-64px) rotate(-14deg)}}
+:is(.brc,.hero) .sky.M3{background:radial-gradient(520px 220px at 18% 8%,rgba(255,215,140,.55),transparent 70%),linear-gradient(180deg,#3b2a14 0%,#8a5a26 40%,#c98c3c 75%,#e6b061 100%)}
+:is(.brc,.hero) .sky.M3 .gr{left:-10%;top:-60%;width:80%;height:260%;transform-origin:18% 10%;opacity:.35;filter:blur(6px);
+  background:repeating-linear-gradient(100deg,rgba(255,240,200,0) 0 40px,rgba(255,236,190,.55) 60px 80px,rgba(255,240,200,0) 110px 150px);animation:skSweep 18s ease-in-out infinite alternate}
+@keyframes skSweep{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+:is(.brc,.hero) .sky.M3 .pz{width:3px;height:3px;border-radius:50%;background:#fff3cf;box-shadow:0 0 6px rgba(255,230,170,.9);animation:skUpf 9s linear infinite;opacity:0}
+@keyframes skUpf{0%{opacity:0;transform:translateY(0)}15%{opacity:.9}100%{opacity:0;transform:translateY(-110px) translateX(20px)}}
+:is(.brc,.hero) .sky.M3 .hl{left:0;right:0;bottom:30px;height:60px}
+:is(.brc,.hero) .sky.M3 .sunm{left:36%;top:12px;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle,#fffaf0,#ffe2a0 60%,#ffcf70);box-shadow:0 0 40px 14px rgba(255,210,130,.55)}
+:is(.brc,.hero) .sky.M3~.bthm span{color:rgba(255,244,222,.78)}
+:is(.brc,.hero) .sky.M3~.bthm{background:rgba(10,12,18,.28)}
+:is(.brc,.hero) .sky.D3{opacity:.92;container-type:inline-size;background:radial-gradient(500px 220px at 58% 0%,rgba(255,244,205,.5),transparent 70%),linear-gradient(180deg,#1b5394 0%,#2e76be 45%,#5ca2da 76%,#9ccbec 100%)}
+:is(.brc,.hero) .sky.D3~.bthm{background:rgba(8,14,26,.36)}
+:is(.brc,.hero) .sky.D3~.bthm span{color:rgba(232,242,255,.82)}
+:is(.brc,.hero) .sky.D3 .sund{left:56%;top:16px;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle,#fffef6 0,#fff6cf 55%,#ffe58f 100%);box-shadow:0 0 30px 10px rgba(255,244,200,.75),0 0 90px 30px rgba(255,236,170,.35)}
+:is(.brc,.hero) .sky.D3 .sunb{left:calc(56% - 65px);top:-49px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(255,250,225,.42),transparent 62%);animation:skPulse 14s ease-in-out infinite}
+/* gomolyfelhő: a külső elem sodródik (kompozitált réteg, a zajszűrőt nem kell újraszámolni), a belső lassan „lélegzik” */
+:is(.brc,.hero) .sky.D3 .cuv{left:0;will-change:transform;backface-visibility:hidden;animation:skCuv 120s linear infinite}
+:is(.brc,.hero) .sky.D3 .cuv.far{opacity:.55}
+:is(.brc,.hero) .sky.D3 .cub{position:relative;display:block;pointer-events:none;user-select:none}
+@keyframes skCuv{from{transform:translateX(-32cqw)}to{transform:translateX(112cqw)}}
+/* fátyolos magas felhők */
+:is(.brc,.hero) .sky.D3 .ci{left:0;height:22px;background:radial-gradient(closest-side,rgba(255,255,255,.26),rgba(255,255,255,.1) 55%,transparent);opacity:.8;animation:skCuv 180s linear infinite}
+/* távoli városkép */
+:is(.brc,.hero) .sky.D3 .city{left:0;right:0;top:66px;height:58px;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
+/* repülő: éles friss kondenzcsík, mögötte szétterülő, halványuló régebbi rész */
+:is(.brc,.hero) .sky.D3 .jet{left:-4%;top:26px;width:22px;height:9px;animation:skJet 180s linear infinite 6s;opacity:0}
+:is(.brc,.hero) .sky.D3 .jet svg{position:absolute;inset:0;width:100%;height:100%}
+:is(.brc,.hero) .sky.D3 .jet .trail{right:22px;top:4.6px;width:200px;height:1.6px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6) 60%,rgba(255,255,255,.9))}
+:is(.brc,.hero) .sky.D3 .jet .trail.t2{right:120px;top:2.6px;width:460px;height:6px;border-radius:6px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18) 65%,rgba(255,255,255,.28))}
+:is(.brc,.hero) .sky.D3 .scrim{inset:0;background:radial-gradient(420px 90px at 18% 52px,rgba(6,18,38,.5),transparent 72%),radial-gradient(300px 70px at 86% 52px,rgba(6,18,38,.38),transparent 72%)}
+:is(.brc,.hero) .sky{contain:paint;isolation:isolate}
+.brc,.hero{position:relative;overflow:hidden;isolation:isolate}
+.brc.has-sky{padding-top:96px}
+.brc .sky,.hero .sky{position:absolute;left:0;right:0;top:0;height:176px;overflow:hidden;pointer-events:none;z-index:0;border-radius:22px 22px 0 0;-webkit-mask-image:linear-gradient(180deg,#000 45%,transparent);mask-image:linear-gradient(180deg,#000 45%,transparent)}
+.brc .sky *,.hero .sky *{position:absolute}
+.brc>*:not(.sky),.hero>*:not(.sky){position:relative;z-index:1}
+.brc.has-sky>.row{position:absolute;left:16px;right:16px;top:13px;z-index:2}
+.brc .seg.mini,.hero .seg.mini{background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.brc.has-sky .more{text-shadow:0 1px 8px rgba(0,0,0,.7);color:#fff}
+.brc.has-sky .lbl.cy{text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.brc .k{margin-top:0}
+.sky.D3 .cuv .cub{zoom:.6}
+.sky.D3 .ci{zoom:.7}
+.sky.M3 .sunm{left:68%;top:34px}
+.sky.M3 .gr{left:40%}
+.brc.pm{background:radial-gradient(420px 200px at 0% 0%,rgba(139,92,246,.16),transparent 65%),linear-gradient(160deg,rgba(19,25,33,.95),rgba(13,18,25,.92));box-shadow:0 0 60px -26px rgba(139,92,246,.55),0 18px 40px -26px #000}
+.brc.pm:before{background:linear-gradient(170deg,rgba(196,181,253,.55),rgba(139,92,246,.12) 45%,rgba(139,92,246,.05) 75%,rgba(56,189,248,.2))}
+.brc.pm:after{background:linear-gradient(90deg,transparent,rgba(167,139,250,.65),transparent)}
+.brc.pm .lbl.cy,.hero.pm .lbl.cy{color:#c4b5fd}
+.brc.am .lbl.cy,.hero.am .lbl.cy{color:#fcd34d}
+.hero{margin:8px 14px 0;padding:100px 16px 16px;border-radius:22px;background:linear-gradient(160deg,rgba(19,25,33,.95),rgba(13,18,25,.92));box-shadow:0 0 60px -26px rgba(56,189,248,.5),0 18px 40px -26px #000}
+.hero.pm{box-shadow:0 0 60px -26px rgba(139,92,246,.55),0 18px 40px -26px #000}
+.hero.am{box-shadow:0 0 60px -26px rgba(246,195,68,.5),0 18px 40px -26px #000}
+.hero .seg.mini{position:absolute;left:14px;top:13px;z-index:2}
+.hero h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.02em;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.hero .sub{font-size:13px;color:var(--tx2);margin-top:2px}
+@media (prefers-reduced-motion:reduce){.sky *{animation:none!important}}

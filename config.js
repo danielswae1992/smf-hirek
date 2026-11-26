@@ -3,5 +3,5 @@
 window.SMF_CFG = {
   url: 'https://chmiknfajxacudxzeflx.supabase.co',
   key: 'sb_publishable_oQ23nkm_nJk942pJCrRlEg_oPVzMdYE',
-  version: '1.0.1'
+  version: '1.0.3'
 };
