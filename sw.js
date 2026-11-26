@@ -1,8 +1,8 @@
 /* SMF Hírek – service worker: offline indulás, értesítések fogadása és megnyitása */
-const VERSION = 'smf-hirek-1.0.0';
+const VERSION = 'smf-hirek-1.0.1';
 const SHELL = ['./', 'index.html', 'app.css?v=1.0.0', 'app.js?v=1.0.0', 'config.js?v=1.0.0', 'supabase.js', 'manifest.webmanifest', 'intro.m4a',
-  'img/logo.png', 'img/icon-192.png', 'img/icon-512.png', 'img/apple-touch-icon.png',
-  'img/n-breaking.png', 'img/n-high.png', 'img/n-brief.png', 'img/n-event.png', 'img/n-holiday.png', 'img/badge-news.png', 'img/badge-cal.png'];
+  'logo.png', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
+  'n-breaking.png', 'n-high.png', 'n-brief.png', 'n-event.png', 'n-holiday.png', 'badge-news.png', 'badge-cal.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -29,14 +29,14 @@ self.addEventListener('fetch', e => {
 });
 
 /* ---------- értesítések ---------- */
-const ICON = { breaking: 'img/n-breaking.png', high: 'img/n-high.png', brief: 'img/n-brief.png', event: 'img/n-event.png', holiday: 'img/n-holiday.png' };
-const BADGE = { breaking: 'img/badge-news.png', high: 'img/badge-news.png', brief: 'img/badge-news.png', event: 'img/badge-cal.png', holiday: 'img/badge-cal.png' };
+const ICON = { breaking: 'n-breaking.png', high: 'n-high.png', brief: 'n-brief.png', event: 'n-event.png', holiday: 'n-holiday.png' };
+const BADGE = { breaking: 'badge-news.png', high: 'badge-news.png', brief: 'badge-news.png', event: 'badge-cal.png', holiday: 'badge-cal.png' };
 
 self.addEventListener('push', e => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch (x) { d = { title: 'SMF Hírek', body: e.data ? e.data.text() : '' }; }
   const kind = d.kind || 'high';
   const opt = {
-    body: d.body || '', icon: ICON[kind] || 'img/icon-192.png', badge: BADGE[kind] || 'img/badge-news.png',
+    body: d.body || '', icon: ICON[kind] || 'icon-192.png', badge: BADGE[kind] || 'badge-news.png',
     tag: d.tag || undefined, renotify: !!d.tag, silent: !!d.silent, timestamp: d.ts || Date.now(),
     data: { url: d.url || '#/ma' }, lang: 'hu', dir: 'ltr',
     actions: [{ action: 'open', title: 'Elolvasom' }, { action: 'dismiss', title: 'Elvetés' }]

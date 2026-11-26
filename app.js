@@ -283,7 +283,7 @@
   }
   function viewMa() {
     const now = Date.now(), today = dk(now), wd = new Date(now).getDay(), weekend = wd === 6 || wd === 0;
-    const head = `<div class="brand"><img src="img/logo.png" alt=""><span>Smart Money Flow · Hírek</span><button class="ibtn" data-go="#/beallitasok" aria-label="Beállítások">${SV(G.gear, 19, 2, 'style="color:#c9d2da"')}</button></div>
+    const head = `<div class="brand"><img src="logo.png" alt=""><span>Smart Money Flow · Hírek</span><button class="ibtn" data-go="#/beallitasok" aria-label="Beállítások">${SV(G.gear, 19, 2, 'style="color:#c9d2da"')}</button></div>
       <div class="ph"><h1>Ma</h1><div class="sub">${esc(dayLong(now))} · ${upd()}</div></div>${offBar()}${ptr()}`;
     if (D.noCal && !D.events.length) { /* a naptár még nincs a szerveren: a többi rész működik */ }
     if (weekend) {
@@ -423,13 +423,13 @@
       </div>
       ${ps === 'granted' ? `<div style="margin:14px 14px 0"><button class="btn ghost" data-act="test">${SV(G.bell, 18)} Próbaértesítés küldése</button></div>` : ''}
       <div class="note" style="text-align:center">Az értesítések ezen a telefonon érvényesek. Időzóna: ${esc(tzLabel())}.</div>
-      <div class="ver"><img src="img/logo.png" alt="">Smart Money Flow Hírek · ${esc(VERSION)}</div>`;
+      <div class="ver"><img src="logo.png" alt="">Smart Money Flow Hírek · ${esc(VERSION)}</div>`;
   }
 
   /* ---------- belépés, bevezető ---------- */
   function gate(mode = 'login', msg = '', ok = false) {
     let g = $('.gate'); if (!g) { g = document.createElement('div'); g.className = 'gate'; app.appendChild(g); }
-    const head = `<img class="logo" src="img/logo.png" alt=""><h1>Smart Money Flow</h1><div class="sub">Hírek és gazdasági naptár</div>`;
+    const head = `<img class="logo" src="logo.png" alt=""><h1>Smart Money Flow</h1><div class="sub">Hírek és gazdasági naptár</div>`;
     if (mode === 'blocked') {
       g.innerHTML = head + `<div class="card" style="margin:24px 0 0;text-align:center"><b>Hozzáférés felfüggesztve</b><p style="font-size:14px;color:var(--mut);line-height:1.5">A fiókodhoz tartozó hozzáférést az adminisztrátor felfüggesztette vagy megszüntette. Ha szerinted ez tévedés, keresd meg őt.</p></div><div style="margin-top:16px"><button class="btn ghost" data-act="logout">Kijelentkezés</button></div>`;
       return;
@@ -484,7 +484,7 @@
   function onbHome(next) {
     let g = $('.gate'); if (!g) { g = document.createElement('div'); g.className = 'gate onb'; app.appendChild(g); }
     g.className = 'gate onb';
-    g.innerHTML = `<img src="img/logo.png" alt="" style="width:64px;height:64px;display:block"><h1>Tedd ki a kezdőképernyőre</h1>
+    g.innerHTML = `<img src="logo.png" alt="" style="width:64px;height:64px;display:block"><h1>Tedd ki a kezdőképernyőre</h1>
       <div class="lead">iPhone-on csak így kapsz értesítést, és így indul úgy, mint egy valódi app. Egyszer kell megcsinálni.</div>
       <div class="stp"><span class="n">1</span><div><b>Koppints a Megosztás gombra</b><span>a Safari alsó sávjában ${SV(G.shareIos, 16, 2, 'style="vertical-align:-3px;color:#38bdf8"')}</span></div></div>
       <div class="stp"><span class="n">2</span><div><b>Válaszd a Főképernyőhöz adás lehetőséget</b><span>lejjebb görgetve találod a listában ${SV(G.plus, 16, 2, 'style="vertical-align:-3px;color:#c9d4de"')}</span></div></div>
